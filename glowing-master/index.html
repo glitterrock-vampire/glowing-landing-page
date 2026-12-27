@@ -1,1470 +1,374 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Glowing - Reveal The Beauty of Skin</title>
-
-  <!-- 
-    - favicon
-  -->
-  <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
-
-  <!-- 
-    - custom css link
-  -->
-  <link rel="stylesheet" href="./assets/css/style.css">
-
-  <!-- 
-    - google font link
-  -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- 
-    - preload images
-  -->
-  <link rel="preload" as="image" href="./assets/images/logo.png">
-  <link rel="preload" as="image" href="./assets/images/hero-banner-1.jpg">
-  <link rel="preload" as="image" href="./assets/images/hero-banner-2.jpg">
-  <link rel="preload" as="image" href="./assets/images/hero-banner-3.jpg">
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glowing - Reveal The Beauty of Skin</title>
+<meta name="description" content="Skincare made using clean, non-toxic ingredients, designed for everyone.">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--soft:#f5f1ec;--ink:#1c1917;--muted:#77706a;--accent:#8c3b2a;--line:#e7e2dc}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 15px/1.55 "DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}ul{list-style:none}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-weight:500;line-height:1.1;letter-spacing:-.02em}
+h1{font-size:clamp(2.2rem,5vw,4.2rem)}h2{font-size:clamp(1.6rem,3vw,2.4rem)}h3{font-size:1rem;letter-spacing:0}
+.wrap{width:min(1360px,100% - 32px);margin-inline:auto}
+section{padding-block:clamp(36px,5vw,72px)}
+.announce{background:var(--ink);color:#fff;text-align:center;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px}
+header{position:sticky;top:0;z-index:8;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:64px;gap:8px}
+.logo{justify-self:center;font-size:1.7rem;font-weight:700;letter-spacing:.02em}.logo img{width:136px}
+.navl,.navr{display:flex;gap:22px;align-items:center;font-weight:500;text-transform:uppercase;font-size:.8rem;letter-spacing:.08em}
+.navr{justify-content:flex-end;gap:18px}.navr button,.navl button{text-transform:inherit;letter-spacing:inherit;font-weight:500}
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);padding:26px 0;box-shadow:0 20px 30px rgba(0,0,0,.06)}
+.mega[hidden]{display:none}
+.mega .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.mega img,.circles img{aspect-ratio:1;object-fit:cover;width:100%;background:var(--soft)}
+.mega img{border-radius:8px;margin-bottom:8px}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(640px,78vh);padding:0;position:relative}
+.hero>div{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(24px,6vw,96px);background:var(--c)}
+.hero p{margin:18px 0 26px;max-width:36ch;font-size:1.05rem}
+.hero>img{width:100%;height:100%;object-fit:cover;object-position:75% 60%;position:absolute;right:0;width:50%}
+.dots{position:absolute;left:clamp(24px,6vw,96px);bottom:22px;display:flex;gap:8px}
+.dots button{width:28px;height:3px;background:rgba(0,0,0,.2)}.dots button[aria-current]{background:var(--ink)}
+.btn{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:13px 30px;font-weight:600;text-align:center}
+.btn:hover{background:var(--accent)}
+.line-btn{border:1px solid var(--ink);border-radius:99px;padding:10px 20px;font-weight:600}
+.head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:24px}
+.head a{text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.circles{display:flex;justify-content:safe center;gap:clamp(14px,3vw,40px);overflow-x:auto;padding:4px}
+.circles a{flex:0 0 clamp(96px,11vw,150px);text-align:center;font-weight:600}
+.circles img{border-radius:50%;margin-bottom:10px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail .card{flex:0 0 clamp(220px,23vw,320px);scroll-snap-align:start}
+.arrows{display:flex;gap:8px}.arrows button{width:40px;height:40px;border:1px solid var(--line);border-radius:50%}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 14px}
+.card{display:flex;flex-direction:column;position:relative;min-width:0}
+.media{display:block;aspect-ratio:4/5;background:var(--soft);overflow:hidden;border-radius:6px;position:relative}
+.media img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .media img{transform:scale(1.05)}
+.media.set{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:100%;gap:2px}
+.badge{position:absolute;top:10px;left:10px;background:#fff;border-radius:99px;font-size:.7rem;font-weight:700;padding:3px 10px;text-transform:uppercase;pointer-events:none}
+.heart{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;background:#fff;font-size:1.1rem}
+.heart.on{background:var(--ink);color:#fff}
+.card h3{margin-top:12px}.card p{color:var(--muted);font-size:.88rem;margin:4px 0 12px}
+.add{margin-top:auto;width:100%;border:1px solid var(--ink);border-radius:99px;padding:10px 8px;font-weight:600}
+.add:hover{background:var(--ink);color:#fff}
+del{color:var(--muted);margin-right:6px}
+.story{background:var(--soft);text-align:center}.story h2{max-width:22ch;margin:0 auto 24px}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.feature a{position:relative;aspect-ratio:5/4;border-radius:6px;overflow:hidden}
+.feature img{width:100%;height:100%;object-fit:cover}
+.feature span{position:absolute;left:18px;bottom:18px;background:#fff;border-radius:99px;padding:10px 22px;font-weight:700}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:20px 0}
+.chips a{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:8px 18px;font-weight:600}
+.chips a[aria-current]{background:var(--ink);color:#fff}
+.tools{display:flex;justify-content:space-between;margin-bottom:20px;color:var(--muted)}
+select{border:1px solid var(--line);border-radius:99px;padding:6px 12px;background:#fff}
+.pdp{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,72px);align-items:start;padding-top:24px}
+.pdp .media{position:sticky;top:84px}
+.pdp h1{font-size:clamp(1.8rem,3.5vw,3rem);margin:14px 0 8px}
+.pdp .btn{width:100%;margin:20px 0 10px}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:600}details p{margin-top:10px;color:var(--muted)}
+.field{display:block;width:100%;max-width:460px;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin-bottom:10px}
+dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(440px,100%);border:0;padding:22px;color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.meter{height:6px;background:var(--soft);border-radius:9px;margin:8px 0 14px;overflow:hidden}.meter i{display:block;height:100%;background:var(--accent)}
+.line{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.line img{width:62px;height:78px;object-fit:cover;border-radius:6px}.line>div{flex:1}
+.qty{display:inline-flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:0 12px;margin-top:6px}
+footer{border-top:1px solid var(--line);padding:48px 0 28px}
+footer .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}footer h3{margin-bottom:10px}footer a{display:block;color:var(--muted);padding:2px 0}
+.big{font-size:clamp(3rem,14vw,12rem);font-weight:700;text-align:center;letter-spacing:-.04em;line-height:1;margin-top:30px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:10px 20px;z-index:20;text-align:center;width:max-content;max-width:92vw}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pdp,.feature{grid-template-columns:1fr}.pdp .media{position:static}.mega .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hero{grid-template-columns:1fr;display:flex;flex-direction:column}.hero>img{position:static;width:100%;height:340px}.hero>div{padding:36px 24px 56px}.dots{bottom:356px;left:24px}
+ .navl a,.navr .opt{display:none}.navr,.navl{gap:10px}.logo{font-size:1.4rem}.logo img{width:96px}footer .wrap{grid-template-columns:1fr 1fr}}
+/* ---------- motion ---------- */
+.marquee{overflow:hidden;background:var(--accent);color:#fff;padding:14px 0;white-space:nowrap}
+.marquee div{display:inline-flex;animation:run 28s linear infinite}
+.marquee span{padding:0 28px;font-size:clamp(1.1rem,2.4vw,1.8rem);font-weight:600}
+.marquee:hover div{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-50%)}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes zoom{from{opacity:0;transform:scale(1.14)}}
+@keyframes drawer{from{transform:translateX(100%)}}
+@keyframes drop{from{opacity:0;transform:translateY(-12px)}}
+@keyframes bump{40%{transform:scale(1.35);color:var(--accent)}}
+.enter{animation:fade .5s ease}
+.hero>div>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}
+.hero>div>p{animation-delay:.12s}.hero>div>.btn{animation-delay:.24s}
+.hero>img{animation:zoom 1.4s cubic-bezier(.2,.7,.2,1)}
+.hero{overflow:hidden}.hero>div,.dots{position:relative;z-index:1}.hero>.dots{position:absolute}
+.rv{opacity:0;transform:translateY(36px)}
+.rv.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.mega:not([hidden]){animation:drop .3s ease}
+dialog[open]{animation:drawer .4s cubic-bezier(.2,.7,.2,1)}
+dialog[open]::backdrop{animation:fade .4s}
+.btn,.add,.line-btn,.heart,.chips a,.arrows button,.feature span{transition:transform .25s,background .25s,color .25s,box-shadow .25s}
+.btn:hover,.line-btn:hover,.chips a:hover,.arrows button:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.14)}
+.add:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.heart:hover{transform:scale(1.18)}.heart:active,.add:active{transform:scale(.95)}
+.circles img,.mega img,.feature img{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.circles a:hover img{transform:translateY(-8px) scale(1.05);box-shadow:0 16px 26px rgba(0,0,0,.14)}
+.mega a:hover img{transform:scale(1.05)}
+.feature a:hover img{transform:scale(1.07)}.feature a:hover span{transform:translateY(-4px)}
+.navl a,.navl button,.navr a,.navr button{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .3s;padding-bottom:3px}
+.navl a:hover,.navl button:hover,.navr a:hover,.navr button:hover{background-size:100% 2px}
+.bar{transition:min-height .3s}header.small .bar{min-height:50px}header.small{box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.bump{display:inline-block;animation:bump .5s}
+.fly{position:fixed;z-index:30;border-radius:10px;object-fit:cover;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+.sets{background:var(--ink);color:#fff}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:22px 0 28px}
+.pills button{white-space:nowrap;border:1px solid #57514d;border-radius:99px;padding:9px 18px;transition:background .25s,color .25s}
+.pills [aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.stage{display:grid;grid-template-columns:1fr auto 1fr 1fr;gap:clamp(10px,2vw,28px);align-items:center}
+.tilecard{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--soft);animation:rise .6s backwards}
+.tilecard img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.tilecard:hover img{transform:scale(1.07)}
+.tilecard span{position:absolute;left:10px;right:10px;bottom:10px;background:#fff;color:var(--ink);border-radius:99px;padding:8px 12px;text-align:center;font-weight:600;font-size:.82rem}
+.plus{font-size:2.4rem;font-weight:400}
+.buy{display:flex;flex-direction:column;align-items:flex-start;gap:10px;animation:rise .6s .1s backwards}
+.buy h3{font-size:clamp(1.4rem,2.5vw,2rem)}.total{font-size:2.4rem;font-weight:700}
+.sets .btn{background:#fff;color:var(--ink)}.sets .btn:hover{background:var(--accent);color:#fff}.buy a:not(.tilecard){text-decoration:underline}
+@media(max-width:900px){.stage{grid-template-columns:1fr auto 1fr}.buy{grid-column:1/-1;align-items:center;text-align:center;margin-top:14px}}
+</style>
 </head>
-
-<body id="top">
-
-  <!-- 
-    - #HEADER
-  -->
-
-  <header class="header">
-
-    <div class="alert">
-      <div class="container">
-        <p class="alert-text">Free Shipping On All U.S. Orders $50+</p>
-      </div>
-    </div>
-
-    <div class="header-top" data-header>
-      <div class="container">
-
-        <button class="nav-open-btn" aria-label="open menu" data-nav-toggler>
-          <span class="line line-1"></span>
-          <span class="line line-2"></span>
-          <span class="line line-3"></span>
-        </button>
-
-        <div class="input-wrapper">
-          <input type="search" name="search" placeholder="Search product" class="search-field">
-
-          <button class="search-submit" aria-label="search">
-            <ion-icon name="search-outline" aria-hidden="true"></ion-icon>
-          </button>
-        </div>
-
-        <a href="#" class="logo">
-          <img src="./assets/images/logo.png" width="179" height="26" alt="Glowing">
-        </a>
-
-        <div class="header-actions">
-
-          <button class="header-action-btn" aria-label="user">
-            <ion-icon name="person-outline" aria-hidden="true" aria-hidden="true"></ion-icon>
-          </button>
-
-          <button class="header-action-btn" aria-label="favourite item">
-            <ion-icon name="star-outline" aria-hidden="true" aria-hidden="true"></ion-icon>
-
-            <span class="btn-badge">0</span>
-          </button>
-
-          <button class="header-action-btn" aria-label="cart item">
-            <data class="btn-text" value="0">$0.00</data>
-
-            <ion-icon name="bag-handle-outline" aria-hidden="true" aria-hidden="true"></ion-icon>
-
-            <span class="btn-badge">0</span>
-          </button>
-
-        </div>
-
-        <nav class="navbar">
-          <ul class="navbar-list">
-
-            <li>
-              <a href="#home" class="navbar-link has-after">Home</a>
-            </li>
-
-            <li>
-              <a href="#collection" class="navbar-link has-after">Collection</a>
-            </li>
-
-            <li>
-              <a href="#shop" class="navbar-link has-after">Shop</a>
-            </li>
-
-            <li>
-              <a href="#offer" class="navbar-link has-after">Offer</a>
-            </li>
-
-            <li>
-              <a href="#blog" class="navbar-link has-after">Blog</a>
-            </li>
-
-          </ul>
-        </nav>
-
-      </div>
-    </div>
-
-  </header>
-
-
-
-
-
-  <!-- 
-    - #MOBILE NAVBAR
-  -->
-
-  <div class="sidebar">
-    <div class="mobile-navbar" data-navbar>
-
-      <div class="wrapper">
-        <a href="#" class="logo">
-          <img src="./assets/images/logo.png" width="179" height="26" alt="Glowing">
-        </a>
-
-        <button class="nav-close-btn" aria-label="close menu" data-nav-toggler>
-          <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
-        </button>
-      </div>
-
-      <ul class="navbar-list">
-
-        <li>
-          <a href="#home" class="navbar-link" data-nav-link>Home</a>
-        </li>
-
-        <li>
-          <a href="#collection" class="navbar-link" data-nav-link>Collection</a>
-        </li>
-
-        <li>
-          <a href="#shop" class="navbar-link" data-nav-link>Shop</a>
-        </li>
-
-        <li>
-          <a href="#offer" class="navbar-link" data-nav-link>Offer</a>
-        </li>
-
-        <li>
-          <a href="#blog" class="navbar-link" data-nav-link>Blog</a>
-        </li>
-
-      </ul>
-
-    </div>
-
-    <div class="overlay" data-nav-toggler data-overlay></div>
+<body>
+<p class="announce">Free Shipping On All U.S. Orders $50+</p>
+<header>
+  <div class="wrap bar">
+    <div class="navl"><button type="button" data-act="menu" aria-expanded="false">Shop ▾</button><a href="#/sets">Sets</a><a href="#/about">About</a></div>
+    <a class="logo" href="#/"><img src="./assets/images/logo.png" alt="Glowing" onerror="this.replaceWith('GLOWING')"></a>
+    <div class="navr"><button type="button" data-act="search">Search</button><a class="opt" href="#/wishlist">Saved (<span id="wc">0</span>)</a><button type="button" data-act="cart">Bag (<span id="cc">0</span>)</button></div>
   </div>
-
-
-
-
-
-  <main>
-    <article>
-
-      <!-- 
-        - #HERO
-      -->
-
-      <section class="section hero" id="home" aria-label="hero" data-section>
-        <div class="container">
-
-          <ul class="has-scrollbar">
-
-            <li class="scrollbar-item">
-              <div class="hero-card has-bg-image" style="background-image: url('./assets/images/hero-banner-1.jpg')">
-
-                <div class="card-content">
-
-                  <h1 class="h1 hero-title">
-                    Reveal The <br>
-                    Beauty of Skin
-                  </h1>
-
-                  <p class="hero-text">
-                    Made using clean, non-toxic ingredients, our products are designed for everyone.
-                  </p>
-
-                  <p class="price">Starting at $7.99</p>
-
-                  <a href="#" class="btn btn-primary">Shop Now</a>
-
-                </div>
-
-              </div>
-            </li>
-
-            <li class="scrollbar-item">
-              <div class="hero-card has-bg-image" style="background-image: url('./assets/images/hero-banner-2.jpg')">
-
-                <div class="card-content">
-
-                  <h1 class="h1 hero-title">
-                    Reveal The <br>
-                    Beauty of Skin
-                  </h1>
-
-                  <p class="hero-text">
-                    Made using clean, non-toxic ingredients, our products are designed for everyone.
-                  </p>
-
-                  <p class="price">Starting at $7.99</p>
-
-                  <a href="#" class="btn btn-primary">Shop Now</a>
-
-                </div>
-
-              </div>
-            </li>
-
-            <li class="scrollbar-item">
-              <div class="hero-card has-bg-image" style="background-image: url('./assets/images/hero-banner-3.jpg')">
-
-                <div class="card-content">
-
-                  <h1 class="h1 hero-title">
-                    Reveal The <br>
-                    Beauty of Skin
-                  </h1>
-
-                  <p class="hero-text">
-                    Made using clean, non-toxic ingredients, our products are designed for everyone.
-                  </p>
-
-                  <p class="price">Starting at $7.99</p>
-
-                  <a href="#" class="btn btn-primary">Shop Now</a>
-
-                </div>
-
-              </div>
-            </li>
-
-          </ul>
-
-        </div>
-      </section>
-
-
-
-
-
-      <!-- 
-        - #COLLECTION
-      -->
-
-      <section class="section collection" id="collection" aria-label="collection" data-section>
-        <div class="container">
-
-          <ul class="collection-list">
-
-            <li>
-              <div class="collection-card has-before hover:shine">
-
-                <h2 class="h2 card-title">Summer Collection</h2>
-
-                <p class="card-text">Starting at $17.99</p>
-
-                <a href="#" class="btn-link">
-                  <span class="span">Shop Now</span>
-
-                  <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
-                </a>
-
-                <div class="has-bg-image" style="background-image: url('./assets/images/collection-1.jpg')"></div>
-
-              </div>
-            </li>
-
-            <li>
-              <div class="collection-card has-before hover:shine">
-
-                <h2 class="h2 card-title">What’s New?</h2>
-
-                <p class="card-text">Get the glow</p>
-
-                <a href="#" class="btn-link">
-                  <span class="span">Discover Now</span>
-
-                  <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
-                </a>
-
-                <div class="has-bg-image" style="background-image: url('./assets/images/collection-2.jpg')"></div>
-
-              </div>
-            </li>
-
-            <li>
-              <div class="collection-card has-before hover:shine">
-
-                <h2 class="h2 card-title">Buy 1 Get 1</h2>
-
-                <p class="card-text">Starting at $7.99</p>
-
-                <a href="#" class="btn-link">
-                  <span class="span">Discover Now</span>
-
-                  <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
-                </a>
-
-                <div class="has-bg-image" style="background-image: url('./assets/images/collection-3.jpg')"></div>
-
-              </div>
-            </li>
-
-          </ul>
-
-        </div>
-      </section>
-
-
-
-
-
-      <!-- 
-        - #SHOP
-      -->
-
-      <section class="section shop" id="shop" aria-label="shop" data-section>
-        <div class="container">
-
-          <div class="title-wrapper">
-            <h2 class="h2 section-title">Our Bestsellers</h2>
-
-            <a href="#" class="btn-link">
-              <span class="span">Shop All Products</span>
-
-              <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
-            </a>
-          </div>
-
-          <ul class="has-scrollbar">
-
-            <li class="scrollbar-item">
-              <div class="shop-card">
-
-                <div class="card-banner img-holder" style="--width: 540; --height: 720;">
-                  <img src="./assets/images/product-01.jpg" width="540" height="720" loading="lazy"
-                    alt="Facial cleanser" class="img-cover">
-
-                  <span class="badge" aria-label="20% off">-20%</span>
-
-                  <div class="card-actions">
-
-                    <button class="action-btn" aria-label="add to cart">
-                      <ion-icon name="bag-handle-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                    <button class="action-btn" aria-label="add to whishlist">
-                      <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                    <button class="action-btn" aria-label="compare">
-                      <ion-icon name="repeat-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                  </div>
-                </div>
-
-                <div class="card-content">
-
-                  <div class="price">
-                    <del class="del">$39.00</del>
-
-                    <span class="span">$29.00</span>
-                  </div>
-
-                  <h3>
-                    <a href="#" class="card-title">Facial cleanser</a>
-                  </h3>
-
-                  <div class="card-rating">
-
-                    <div class="rating-wrapper" aria-label="5 start rating">
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                    </div>
-
-                    <p class="rating-text">5170 reviews</p>
-
-                  </div>
-
-                </div>
-
-              </div>
-            </li>
-
-            <li class="scrollbar-item">
-              <div class="shop-card">
-
-                <div class="card-banner img-holder" style="--width: 540; --height: 720;">
-                  <img src="./assets/images/product-02.jpg" width="540" height="720" loading="lazy"
-                    alt="Bio-shroom Rejuvenating Serum" class="img-cover">
-
-                  <div class="card-actions">
-
-                    <button class="action-btn" aria-label="add to cart">
-                      <ion-icon name="bag-handle-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                    <button class="action-btn" aria-label="add to whishlist">
-                      <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                    <button class="action-btn" aria-label="compare">
-                      <ion-icon name="repeat-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                  </div>
-                </div>
-
-                <div class="card-content">
-
-                  <div class="price">
-                    <span class="span">$29.00</span>
-                  </div>
-
-                  <h3>
-                    <a href="#" class="card-title">Bio-shroom Rejuvenating Serum</a>
-                  </h3>
-
-                  <div class="card-rating">
-
-                    <div class="rating-wrapper" aria-label="5 start rating">
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                    </div>
-
-                    <p class="rating-text">5170 reviews</p>
-
-                  </div>
-
-                </div>
-
-              </div>
-            </li>
-
-            <li class="scrollbar-item">
-              <div class="shop-card">
-
-                <div class="card-banner img-holder" style="--width: 540; --height: 720;">
-                  <img src="./assets/images/product-03.jpg" width="540" height="720" loading="lazy"
-                    alt="Coffee Bean Caffeine Eye Cream" class="img-cover">
-
-                  <div class="card-actions">
-
-                    <button class="action-btn" aria-label="add to cart">
-                      <ion-icon name="bag-handle-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                    <button class="action-btn" aria-label="add to whishlist">
-                      <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                    <button class="action-btn" aria-label="compare">
-                      <ion-icon name="repeat-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                  </div>
-                </div>
-
-                <div class="card-content">
-
-                  <div class="price">
-                    <span class="span">$29.00</span>
-                  </div>
-
-                  <h3>
-                    <a href="#" class="card-title">Coffee Bean Caffeine Eye Cream</a>
-                  </h3>
-
-                  <div class="card-rating">
-
-                    <div class="rating-wrapper" aria-label="5 start rating">
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                    </div>
-
-                    <p class="rating-text">5170 reviews</p>
-
-                  </div>
-
-                </div>
-
-              </div>
-            </li>
-
-            <li class="scrollbar-item">
-              <div class="shop-card">
-
-                <div class="card-banner img-holder" style="--width: 540; --height: 720;">
-                  <img src="./assets/images/product-04.jpg" width="540" height="720" loading="lazy"
-                    alt="Facial cleanser" class="img-cover">
-
-                  <div class="card-actions">
-
-                    <button class="action-btn" aria-label="add to cart">
-                      <ion-icon name="bag-handle-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                    <button class="action-btn" aria-label="add to whishlist">
-                      <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                    <button class="action-btn" aria-label="compare">
-                      <ion-icon name="repeat-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                  </div>
-                </div>
-
-                <div class="card-content">
-
-                  <div class="price">
-                    <span class="span">$29.00</span>
-                  </div>
-
-                  <h3>
-                    <a href="#" class="card-title">Facial cleanser</a>
-                  </h3>
-
-                  <div class="card-rating">
-
-                    <div class="rating-wrapper" aria-label="5 start rating">
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                    </div>
-
-                    <p class="rating-text">5170 reviews</p>
-
-                  </div>
-
-                </div>
-
-              </div>
-            </li>
-
-            <li class="scrollbar-item">
-              <div class="shop-card">
-
-                <div class="card-banner img-holder" style="--width: 540; --height: 720;">
-                  <img src="./assets/images/product-05.jpg" width="540" height="720" loading="lazy"
-                    alt="Coffee Bean Caffeine Eye Cream" class="img-cover">
-
-                  <span class="badge" aria-label="20% off">-20%</span>
-
-                  <div class="card-actions">
-
-                    <button class="action-btn" aria-label="add to cart">
-                      <ion-icon name="bag-handle-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                    <button class="action-btn" aria-label="add to whishlist">
-                      <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                    <button class="action-btn" aria-label="compare">
-                      <ion-icon name="repeat-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                  </div>
-                </div>
-
-                <div class="card-content">
-
-                  <div class="price">
-                    <del class="del">$39.00</del>
-
-                    <span class="span">$29.00</span>
-                  </div>
-
-                  <h3>
-                    <a href="#" class="card-title">Coffee Bean Caffeine Eye Cream</a>
-                  </h3>
-
-                  <div class="card-rating">
-
-                    <div class="rating-wrapper" aria-label="5 start rating">
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                    </div>
-
-                    <p class="rating-text">5170 reviews</p>
-
-                  </div>
-
-                </div>
-
-              </div>
-            </li>
-
-            <li class="scrollbar-item">
-              <div class="shop-card">
-
-                <div class="card-banner img-holder" style="--width: 540; --height: 720;">
-                  <img src="./assets/images/product-06.jpg" width="540" height="720" loading="lazy"
-                    alt="Facial cleanser" class="img-cover">
-
-                  <div class="card-actions">
-
-                    <button class="action-btn" aria-label="add to cart">
-                      <ion-icon name="bag-handle-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                    <button class="action-btn" aria-label="add to whishlist">
-                      <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                    <button class="action-btn" aria-label="compare">
-                      <ion-icon name="repeat-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                  </div>
-                </div>
-
-                <div class="card-content">
-
-                  <div class="price">
-                    <span class="span">$29.00</span>
-                  </div>
-
-                  <h3>
-                    <a href="#" class="card-title">Facial cleanser</a>
-                  </h3>
-
-                  <div class="card-rating">
-
-                    <div class="rating-wrapper" aria-label="5 start rating">
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                    </div>
-
-                    <p class="rating-text">5170 reviews</p>
-
-                  </div>
-
-                </div>
-
-              </div>
-            </li>
-
-          </ul>
-
-        </div>
-      </section>
-
-      <section class="section shop" id="shop" aria-label="shop" data-section>
-        <div class="container">
-
-          <div class="title-wrapper">
-            <h2 class="h2 section-title">Under $25</h2>
-
-            <a href="#" class="btn-link">
-              <span class="span">Shop All Products</span>
-
-              <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
-            </a>
-          </div>
-
-          <ul class="has-scrollbar">
-
-            <li class="scrollbar-item">
-              <div class="shop-card">
-
-                <div class="card-banner img-holder" style="--width: 540; --height: 720;">
-                  <img src="./assets/images/product-07.jpg" width="540" height="720" loading="lazy"
-                    alt="Facial cleanser" class="img-cover">
-
-                  <span class="badge" aria-label="20% off">-20%</span>
-
-                  <div class="card-actions">
-
-                    <button class="action-btn" aria-label="add to cart">
-                      <ion-icon name="bag-handle-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                    <button class="action-btn" aria-label="add to whishlist">
-                      <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                    <button class="action-btn" aria-label="compare">
-                      <ion-icon name="repeat-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                  </div>
-                </div>
-
-                <div class="card-content">
-
-                  <div class="price">
-                    <del class="del">$39.00</del>
-
-                    <span class="span">$29.00</span>
-                  </div>
-
-                  <h3>
-                    <a href="#" class="card-title">Facial cleanser</a>
-                  </h3>
-
-                  <div class="card-rating">
-
-                    <div class="rating-wrapper" aria-label="5 start rating">
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                    </div>
-
-                    <p class="rating-text">5170 reviews</p>
-
-                  </div>
-
-                </div>
-
-              </div>
-            </li>
-
-            <li class="scrollbar-item">
-              <div class="shop-card">
-
-                <div class="card-banner img-holder" style="--width: 540; --height: 720;">
-                  <img src="./assets/images/product-08.jpg" width="540" height="720" loading="lazy"
-                    alt="Bio-shroom Rejuvenating Serum" class="img-cover">
-
-                  <div class="card-actions">
-
-                    <button class="action-btn" aria-label="add to cart">
-                      <ion-icon name="bag-handle-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                    <button class="action-btn" aria-label="add to whishlist">
-                      <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                    <button class="action-btn" aria-label="compare">
-                      <ion-icon name="repeat-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                  </div>
-                </div>
-
-                <div class="card-content">
-
-                  <div class="price">
-                    <span class="span">$29.00</span>
-                  </div>
-
-                  <h3>
-                    <a href="#" class="card-title">Bio-shroom Rejuvenating Serum</a>
-                  </h3>
-
-                  <div class="card-rating">
-
-                    <div class="rating-wrapper" aria-label="5 start rating">
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                    </div>
-
-                    <p class="rating-text">5170 reviews</p>
-
-                  </div>
-
-                </div>
-
-              </div>
-            </li>
-
-            <li class="scrollbar-item">
-              <div class="shop-card">
-
-                <div class="card-banner img-holder" style="--width: 540; --height: 720;">
-                  <img src="./assets/images/product-09.jpg" width="540" height="720" loading="lazy"
-                    alt="Coffee Bean Caffeine Eye Cream" class="img-cover">
-
-                  <div class="card-actions">
-
-                    <button class="action-btn" aria-label="add to cart">
-                      <ion-icon name="bag-handle-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                    <button class="action-btn" aria-label="add to whishlist">
-                      <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                    <button class="action-btn" aria-label="compare">
-                      <ion-icon name="repeat-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                  </div>
-                </div>
-
-                <div class="card-content">
-
-                  <div class="price">
-                    <span class="span">$29.00</span>
-                  </div>
-
-                  <h3>
-                    <a href="#" class="card-title">Coffee Bean Caffeine Eye Cream</a>
-                  </h3>
-
-                  <div class="card-rating">
-
-                    <div class="rating-wrapper" aria-label="5 start rating">
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                    </div>
-
-                    <p class="rating-text">5170 reviews</p>
-
-                  </div>
-
-                </div>
-
-              </div>
-            </li>
-
-            <li class="scrollbar-item">
-              <div class="shop-card">
-
-                <div class="card-banner img-holder" style="--width: 540; --height: 720;">
-                  <img src="./assets/images/product-10.jpg" width="540" height="720" loading="lazy"
-                    alt="Facial cleanser" class="img-cover">
-
-                  <div class="card-actions">
-
-                    <button class="action-btn" aria-label="add to cart">
-                      <ion-icon name="bag-handle-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                    <button class="action-btn" aria-label="add to whishlist">
-                      <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                    <button class="action-btn" aria-label="compare">
-                      <ion-icon name="repeat-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                  </div>
-                </div>
-
-                <div class="card-content">
-
-                  <div class="price">
-                    <span class="span">$29.00</span>
-                  </div>
-
-                  <h3>
-                    <a href="#" class="card-title">Facial cleanser</a>
-                  </h3>
-
-                  <div class="card-rating">
-
-                    <div class="rating-wrapper" aria-label="5 start rating">
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                    </div>
-
-                    <p class="rating-text">5170 reviews</p>
-
-                  </div>
-
-                </div>
-
-              </div>
-            </li>
-
-            <li class="scrollbar-item">
-              <div class="shop-card">
-
-                <div class="card-banner img-holder" style="--width: 540; --height: 720;">
-                  <img src="./assets/images/product-11.jpg" width="540" height="720" loading="lazy"
-                    alt="Coffee Bean Caffeine Eye Cream" class="img-cover">
-
-                  <span class="badge" aria-label="20% off">-20%</span>
-
-                  <div class="card-actions">
-
-                    <button class="action-btn" aria-label="add to cart">
-                      <ion-icon name="bag-handle-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                    <button class="action-btn" aria-label="add to whishlist">
-                      <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                    <button class="action-btn" aria-label="compare">
-                      <ion-icon name="repeat-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                  </div>
-                </div>
-
-                <div class="card-content">
-
-                  <div class="price">
-                    <del class="del">$39.00</del>
-
-                    <span class="span">$29.00</span>
-                  </div>
-
-                  <h3>
-                    <a href="#" class="card-title">Coffee Bean Caffeine Eye Cream</a>
-                  </h3>
-
-                  <div class="card-rating">
-
-                    <div class="rating-wrapper" aria-label="5 start rating">
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                    </div>
-
-                    <p class="rating-text">5170 reviews</p>
-
-                  </div>
-
-                </div>
-
-              </div>
-            </li>
-
-            <li class="scrollbar-item">
-              <div class="shop-card">
-
-                <div class="card-banner img-holder" style="--width: 540; --height: 720;">
-                  <img src="./assets/images/product-01.jpg" width="540" height="720" loading="lazy"
-                    alt="Facial cleanser" class="img-cover">
-
-                  <div class="card-actions">
-
-                    <button class="action-btn" aria-label="add to cart">
-                      <ion-icon name="bag-handle-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                    <button class="action-btn" aria-label="add to whishlist">
-                      <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                    <button class="action-btn" aria-label="compare">
-                      <ion-icon name="repeat-outline" aria-hidden="true"></ion-icon>
-                    </button>
-
-                  </div>
-                </div>
-
-                <div class="card-content">
-
-                  <div class="price">
-                    <span class="span">$29.00</span>
-                  </div>
-
-                  <h3>
-                    <a href="#" class="card-title">Facial cleanser</a>
-                  </h3>
-
-                  <div class="card-rating">
-
-                    <div class="rating-wrapper" aria-label="5 start rating">
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                      <ion-icon name="star" aria-hidden="true"></ion-icon>
-                    </div>
-
-                    <p class="rating-text">5170 reviews</p>
-
-                  </div>
-
-                </div>
-
-              </div>
-            </li>
-
-          </ul>
-
-        </div>
-      </section>
-
-
-
-
-
-      <!-- 
-        - #BANNER
-      -->
-
-      <section class="section banner" aria-label="banner" data-section>
-        <div class="container">
-
-          <ul class="banner-list">
-
-            <li>
-              <div class="banner-card banner-card-1 has-before hover:shine">
-
-                <p class="card-subtitle">New Collection</p>
-
-                <h2 class="h2 card-title">Discover Our Autumn Skincare</h2>
-
-                <a href="#" class="btn btn-secondary">Explore More</a>
-
-                <div class="has-bg-image" style="background-image: url('./assets/images/banner-1.jpg')"></div>
-
-              </div>
-            </li>
-
-            <li>
-              <div class="banner-card banner-card-2 has-before hover:shine">
-
-                <h2 class="h2 card-title">25% off Everything</h2>
-
-                <p class="card-text">
-                  Makeup with extended range in colors for every human.
-                </p>
-
-                <a href="#" class="btn btn-secondary">Shop Sale</a>
-
-                <div class="has-bg-image" style="background-image: url('./assets/images/banner-2.jpg')"></div>
-
-              </div>
-            </li>
-
-          </ul>
-
-        </div>
-      </section>
-
-
-
-
-
-      <!-- 
-        - #FEATURE
-      -->
-
-      <section class="section feature" aria-label="feature" data-section>
-        <div class="container">
-
-          <h2 class="h2-large section-title">Why Shop with Glowing?</h2>
-
-          <ul class="flex-list">
-
-            <li class="flex-item">
-              <div class="feature-card">
-
-                <img src="./assets/images/feature-1.jpg" width="204" height="236" loading="lazy" alt="Guaranteed PURE"
-                  class="card-icon">
-
-                <h3 class="h3 card-title">Guaranteed PURE</h3>
-
-                <p class="card-text">
-                  All Grace formulations adhere to strict purity standards and will never contain harsh or toxic
-                  ingredients
-                </p>
-
-              </div>
-            </li>
-
-            <li class="flex-item">
-              <div class="feature-card">
-
-                <img src="./assets/images/feature-2.jpg" width="204" height="236" loading="lazy"
-                  alt="Completely Cruelty-Free" class="card-icon">
-
-                <h3 class="h3 card-title">Completely Cruelty-Free</h3>
-
-                <p class="card-text">
-                  All Grace formulations adhere to strict purity standards and will never contain harsh or toxic
-                  ingredients
-                </p>
-
-              </div>
-            </li>
-
-            <li class="flex-item">
-              <div class="feature-card">
-
-                <img src="./assets/images/feature-3.jpg" width="204" height="236" loading="lazy"
-                  alt="Ingredient Sourcing" class="card-icon">
-
-                <h3 class="h3 card-title">Ingredient Sourcing</h3>
-
-                <p class="card-text">
-                  All Grace formulations adhere to strict purity standards and will never contain harsh or toxic
-                  ingredients
-                </p>
-
-              </div>
-            </li>
-
-          </ul>
-
-        </div>
-      </section>
-
-
-
-
-
-      <!-- 
-        - #OFFER
-      -->
-
-      <section class="section offer" id="offer" aria-label="offer" data-section>
-        <div class="container">
-
-          <figure class="offer-banner">
-            <img src="./assets/images/offer-banner-1.jpg" width="305" height="408" loading="lazy" alt="offer products"
-              class="w-100">
-
-            <img src="./assets/images/offer-banner-2.jpg" width="450" height="625" loading="lazy" alt="offer products"
-              class="w-100">
-          </figure>
-
-          <div class="offer-content">
-
-            <p class="offer-subtitle">
-              <span class="span">Special Offer</span>
-
-              <span class="badge" aria-label="20% off">-20%</span>
-            </p>
-
-            <h2 class="h2-large section-title">Mountain Pine Bath Oil</h2>
-
-            <p class="section-text">
-              Made using clean, non-toxic ingredients, our products are designed for everyone.
-            </p>
-
-            <div class="countdown">
-
-              <span class="time" aria-label="days">15</span>
-              <span class="time" aria-label="hours">21</span>
-              <span class="time" aria-label="minutes">46</span>
-              <span class="time" aria-label="seconds">08</span>
-
-            </div>
-
-            <a href="#" class="btn btn-primary">Get Only $39.00</a>
-
-          </div>
-
-        </div>
-      </section>
-
-
-
-
-
-      <!-- 
-        - #BLOG
-      -->
-
-      <section class="section blog" id="blog" aria-label="blog" data-section>
-        <div class="container">
-
-          <h2 class="h2-large section-title">More to Discover</h2>
-
-          <ul class="flex-list">
-
-            <li class="flex-item">
-              <div class="blog-card">
-
-                <figure class="card-banner img-holder has-before hover:shine" style="--width: 700; --height: 450;">
-                  <img src="./assets/images/blog-1.jpg" width="700" height="450" loading="lazy" alt="Find a Store"
-                    class="img-cover">
-                </figure>
-
-                <h3 class="h3">
-                  <a href="#" class="card-title">Find a Store</a>
-                </h3>
-
-                <a href="#" class="btn-link">
-                  <span class="span">Our Store</span>
-
-                  <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
-                </a>
-
-              </div>
-            </li>
-
-            <li class="flex-item">
-              <div class="blog-card">
-
-                <figure class="card-banner img-holder has-before hover:shine" style="--width: 700; --height: 450;">
-                  <img src="./assets/images/blog-2.jpg" width="700" height="450" loading="lazy" alt="From Our Blog"
-                    class="img-cover">
-                </figure>
-
-                <h3 class="h3">
-                  <a href="#" class="card-title">From Our Blog</a>
-                </h3>
-
-                <a href="#" class="btn-link">
-                  <span class="span">Our Store</span>
-
-                  <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
-                </a>
-
-              </div>
-            </li>
-
-            <li class="flex-item">
-              <div class="blog-card">
-
-                <figure class="card-banner img-holder has-before hover:shine" style="--width: 700; --height: 450;">
-                  <img src="./assets/images/blog-3.jpg" width="700" height="450" loading="lazy" alt="Our Story"
-                    class="img-cover">
-                </figure>
-
-                <h3 class="h3">
-                  <a href="#" class="card-title">Our Story</a>
-                </h3>
-
-                <a href="#" class="btn-link">
-                  <span class="span">Our Store</span>
-
-                  <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
-                </a>
-
-              </div>
-            </li>
-
-          </ul>
-
-        </div>
-      </section>
-
-    </article>
-  </main>
-
-
-
-
-
-  <!-- 
-    - #FOOTER
-  -->
-
-  <footer class="footer" data-section>
-    <div class="container">
-
-      <div class="footer-top">
-
-        <ul class="footer-list">
-
-          <li>
-            <p class="footer-list-title">Company</p>
-          </li>
-
-          <li>
-            <p class="footer-list-text">
-              Find a location nearest you. See <a href="#" class="link">Our Stores</a>
-            </p>
-          </li>
-
-          <li>
-            <p class="footer-list-text bold">+391 (0)35 2568 4593</p>
-          </li>
-
-          <li>
-            <p class="footer-list-text">hello@domain.com</p>
-          </li>
-
-        </ul>
-
-        <ul class="footer-list">
-
-          <li>
-            <p class="footer-list-title">Useful links</p>
-          </li>
-
-          <li>
-            <a href="#" class="footer-link">New Products</a>
-          </li>
-
-          <li>
-            <a href="#" class="footer-link">Best Sellers</a>
-          </li>
-
-          <li>
-            <a href="#" class="footer-link">Bundle & Save</a>
-          </li>
-
-          <li>
-            <a href="#" class="footer-link">Online Gift Card</a>
-          </li>
-
-        </ul>
-
-        <ul class="footer-list">
-
-          <li>
-            <p class="footer-list-title">Infomation</p>
-          </li>
-
-          <li>
-            <a href="#" class="footer-link">Start a Return</a>
-          </li>
-
-          <li>
-            <a href="#" class="footer-link">Contact Us</a>
-          </li>
-
-          <li>
-            <a href="#" class="footer-link">Shipping FAQ</a>
-          </li>
-
-          <li>
-            <a href="#" class="footer-link">Terms & Conditions</a>
-          </li>
-
-          <li>
-            <a href="#" class="footer-link">Privacy Policy</a>
-          </li>
-
-        </ul>
-
-        <div class="footer-list">
-
-          <p class="newsletter-title">Good emails.</p>
-
-          <p class="newsletter-text">
-            Enter your email below to be the first to know about new collections and product launches.
-          </p>
-
-          <form action="" class="newsletter-form">
-            <input type="email" name="email_address" placeholder="Enter your email address" required
-              class="email-field">
-
-            <button type="submit" class="btn btn-primary">Subscribe</button>
-          </form>
-
-        </div>
-
-      </div>
-
-      <div class="footer-bottom">
-
-        <div class="wrapper">
-          <p class="copyright">
-            &copy; 2022 ByGRV
-          </p>
-
-          <ul class="social-list">
-
-            <li>
-              <a href="#" class="social-link">
-                <ion-icon name="logo-twitter"></ion-icon>
-              </a>
-            </li>
-
-            <li>
-              <a href="#" class="social-link">
-                <ion-icon name="logo-facebook"></ion-icon>
-              </a>
-            </li>
-
-            <li>
-              <a href="#" class="social-link">
-                <ion-icon name="logo-instagram"></ion-icon>
-              </a>
-            </li>
-
-            <li>
-              <a href="#" class="social-link">
-                <ion-icon name="logo-youtube"></ion-icon>
-              </a>
-            </li>
-
-          </ul>
-        </div>
-
-        <a href="#" class="logo">
-          <img src="./assets/images/logo.png" width="179" height="26" loading="lazy" alt="Glowing">
-        </a>
-
-        <img src="./assets/images/pay.png" width="313" height="28" alt="available all payment method" class="w-100">
-
-      </div>
-
-    </div>
-  </footer>
-
-
-
-
-
-  <!-- 
-    - #BACK TO TOP
-  -->
-
-  <a href="#top" class="back-top-btn" aria-label="back to top" data-back-top-btn>
-    <ion-icon name="arrow-up" aria-hidden="true"></ion-icon>
-  </a>
-
-
-
-
-
-  <!-- 
-    - custom js link
-  -->
-  <script src="./assets/js/script.js" defer></script>
-
-  <!-- 
-    - ionicon link
-  -->
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-
+  <div class="wrap" id="searchbar" hidden><input class="field" style="max-width:none" type="search" id="q" placeholder="Search products" aria-label="Search products"></div>
+  <div class="mega" id="mega" hidden><div class="wrap"></div></div>
+</header>
+<main id="view"></main>
+<footer><div class="wrap" id="foot"></div><p class="big" aria-hidden="true">GLOWING</p></footer>
+<dialog id="drawer" aria-label="Your bag"></dialog>
+
+<script>
+/* =================  EDIT YOUR STORE HERE  ================= */
+const STORE = {
+  email: '',      // where orders and messages go, e.g. 'orders@yourdomain.com'
+  phone: '',      // shown in the footer when filled in
+  social: {},     // e.g. { Instagram: 'https://instagram.com/yourname' }
+};
+const IMG = './assets/images/';
+const CATS = { cleansers: 'Cleansers', serums: 'Serums & Oils', creams: 'Creams & Masks', body: 'Body & Bath', sets: 'Sets' };
+/* one line per product: [id, name, category, price, photo, description] */
+const PRODUCTS = [
+  ['cleanser', 'Daily Gentle Cleanser', 'cleansers', 29, 'product-01.jpg', 'An everyday cleanser.'],
+  ['mousse', 'Cleansing Mousse', 'cleansers', 24, 'product-06.jpg', 'A soft cleansing mousse in a tube.'],
+  ['bioshroom', 'Bio-shroom Rejuvenating Serum', 'serums', 29, 'product-02.jpg', 'A serum to feed, hydrate and protect.'],
+  ['brightening', 'Anti-Wrinkle & Brightening Serum', 'serums', 34, 'collection-1.jpg', 'A 30 ml dropper serum.'],
+  ['amber', 'Glow Drops', 'serums', 26, 'banner-2.jpg', 'Face drops in an amber dropper bottle.'],
+  ['faceoil', 'Golden Face Oil', 'serums', 27, 'collection-3.jpg', 'A light facial oil.'],
+  ['greenjar', 'Green Glow Cream', 'creams', 29, 'product-05.jpg', 'A rich cream in a green jar.'],
+  ['frosted', 'Frosted Day Cream', 'creams', 25, 'collection-2.jpg', 'A light cream for daytime.'],
+  ['matcha', 'Oat Milk & Matcha Mask', 'creams', 22, 'product-08.jpg', 'A nourishing powder mask, 22 g.'],
+  ['dryoil', 'Multi-Use Dry Oil', 'body', 32, 'product-07.jpg', 'A dry oil for body, face and hair, 100 ml.'],
+  ['eyecream', 'Coffee Bean Caffeine Eye Cream', 'creams', 29, 'product-09.jpg', 'An eye cream with coffee bean caffeine.'],
+  ['facial', 'Facial Cleanser', 'cleansers', 29, 'product-10.jpg', 'A facial cleanser.'],
+  ['undereye', 'Under-Eye Cream', 'creams', 29, 'product-11.jpg', 'A cream for the under-eye area.'],
+  ['pine', 'Mountain Pine Bath Oil', 'body', 39, 'offer-banner-2.jpg', 'A pine bath oil.'],
+];
+/* sets: [id, name, price, [product ids], description] */
+const SETS = [
+  ['set-start', 'Starter Duo', 48, ['mousse', 'frosted'], 'Cleansing Mousse and Frosted Day Cream.'],
+  ['set-glow', 'Cleanse & Glow Set', 54, ['cleanser', 'bioshroom'], 'Daily Gentle Cleanser and Bio-shroom Serum.'],
+  ['set-night', 'Evening Ritual Set', 58, ['brightening', 'greenjar'], 'Brightening Serum and Green Glow Cream.'],
+  ['set-morning', 'Morning Glow Set', 47, ['amber', 'frosted'], 'Glow Drops and Frosted Day Cream.'],
+  ['set-oil', 'Oil Lovers Set', 54, ['faceoil', 'dryoil'], 'Golden Face Oil and Multi-Use Dry Oil.'],
+  ['set-double', 'Double Cleanse Set', 50, ['cleanser', 'mousse'], 'Daily Gentle Cleanser and Cleansing Mousse.'],
+  ['set-hydrate', 'Hydration Duo', 54, ['bioshroom', 'greenjar'], 'Bio-shroom Serum and Green Glow Cream.'],
+  ['set-body', 'Body Care Duo', 64, ['dryoil', 'pine'], 'Multi-Use Dry Oil and Mountain Pine Bath Oil.'],
+];
+/* ========================================================== */
+
+const all = PRODUCTS.map(([id, name, cat, price, photo, about]) => ({ id, name, cat, price, photos: [photo], about }));
+SETS.forEach(([id, name, price, ids, about]) => all.push({ id, name, cat: 'sets', price, about, photos: ids.map(i => all.find(p => p.id === i).photos[0]), was: ids.reduce((s, i) => s + all.find(p => p.id === i).price, 0) }));
+const byId = id => all.find(p => p.id === id);
+
+const $ = s => document.querySelector(s);
+const money = n => '$' + n.toFixed(2);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } };
+const save = () => { try { localStorage.setItem('gl-cart', JSON.stringify(cart)); localStorage.setItem('gl-wish', JSON.stringify(wish)) } catch {} };
+let cart = load('gl-cart', {}), wish = load('gl-wish', []).filter(byId), sort = 'featured';
+Object.keys(cart).forEach(id => byId(id) || delete cart[id]);
+
+const media = (p, link, badge = true) => `<${link ? `a href="#/product/${p.id}"` : 'div'} class="media ${p.photos.length > 1 ? 'set' : ''}">${p.photos.map(f => `<img src="${IMG}${f}" alt="${esc(p.name)}" loading="lazy">`).join('')}${badge && p.was > p.price ? `<span class="badge">Save ${money(p.was - p.price)}</span>` : ''}</${link ? 'a' : 'div'}>`;
+const price = p => `${p.was > p.price ? `<del>${money(p.was)}</del>` : ''}${money(p.price)}`;
+const heart = p => `<button type="button" class="heart ${wish.includes(p.id) ? 'on' : ''}" data-act="wish" data-id="${p.id}" aria-pressed="${wish.includes(p.id)}" aria-label="Save ${esc(p.name)}">♡</button>`;
+const card = p => `<article class="card">${media(p, true)}${heart(p)}<h3><a href="#/product/${p.id}">${esc(p.name)}</a></h3><p>${esc(p.about)}</p><button type="button" class="add" data-act="add" data-id="${p.id}">Add to bag · ${price(p)}</button></article>`;
+const grid = list => list.length ? `<div class="grid">${list.map(card).join('')}</div>` : '<p>Nothing here yet.</p>';
+const rail = (title, list, link) => `<section class="wrap"><div class="head"><h2>${title}</h2><div class="arrows"><button type="button" data-act="scroll" data-id="-1" aria-label="Scroll back">←</button><button type="button" data-act="scroll" data-id="1" aria-label="Scroll forward">→</button></div></div><div class="rail">${list.map(card).join('')}</div>${link ? `<p style="margin-top:18px"><a class="line-btn" href="#/${link}">Shop all</a></p>` : ''}</section>`;
+const sorted = list => sort === 'featured' ? list : [...list].sort((a, b) => sort === 'low' ? a.price - b.price : b.price - a.price);
+const listing = (title, list, route) => `<section class="wrap"><h1>${title}</h1><nav class="chips" aria-label="Categories">${[['shop', 'All'], ...Object.entries(CATS)].map(([r, t]) => `<a href="#/${r}" ${r === route ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</nav><div class="tools"><span>${list.length} product${list.length === 1 ? '' : 's'}</span><select id="sort" aria-label="Sort">${[['featured', 'Featured'], ['low', 'Price: low to high'], ['high', 'Price: high to low']].map(([v, t]) => `<option value="${v}" ${v === sort ? 'selected' : ''}>${t}</option>`).join('')}</select></div>${grid(sorted(list))}</section>`;
+const PHOTO = { cleansers: 'product-06.jpg', serums: 'banner-2.jpg', creams: 'collection-2.jpg', body: 'product-07.jpg', sets: 'product-02.jpg' };
+const circles = () => `<nav class="circles" aria-label="Shop by category">${Object.entries(CATS).map(([r, t]) => `<a href="#/${r}"><img src="${IMG}${PHOTO[r]}" alt="">${t}</a>`).join('')}</nav>`;
+const SLIDES = [
+  ['banner-2.jpg', '#dfe8d4', 'Reveal the beauty of skin', 'Made using clean, non-toxic ingredients, our products are designed for everyone.', 'Shop serums', 'serums'],
+  ['collection-3.jpg', '#efdfc4', 'A little golden hour', 'Face and body oils for your daily routine.', 'Shop body', 'body'],
+  ['collection-2.jpg', '#dde2c6', 'Better together', 'Pair your favourites and save with a set.', 'Shop sets', 'sets'],
+];
+let slide = 0;
+const hero = () => { const [img, c, h, p, cta, to] = SLIDES[slide]; return `<section class="hero" id="hero" style="--c:${c}"><div><h1>${h}</h1><p>${p}</p><a class="btn" href="#/${to}">${cta}</a></div><img src="${IMG}${img}" alt=""><nav class="dots" aria-label="Slides">${SLIDES.map((_, i) => `<button type="button" data-act="slide" data-id="${i}" aria-label="Slide ${i + 1}" ${i === slide ? 'aria-current="true"' : ''}></button>`).join('')}</nav></section>` };
+const pick = ids => ids.map(byId);
+
+let chosen = 'set-glow';
+const inside = id => SETS.find(x => x[0] === id)[3].map(byId);
+const showcase = () => { const p = byId(chosen); return `<section class="sets" id="sets"><div class="wrap"><h2>Better in pairs</h2>
+  <div class="pills">${all.filter(x => x.cat === 'sets').map(x => `<button type="button" data-act="set" data-id="${x.id}" aria-pressed="${x === p}">${esc(x.name)}</button>`).join('')}</div>
+  <div class="stage">${inside(p.id).map((x, i) => `${i ? '<b class="plus" aria-hidden="true">+</b>' : ''}<a class="tilecard" href="#/product/${x.id}"><img src="${IMG}${x.photos[0]}" alt=""><span>${esc(x.name)}</span></a>`).join('')}
+    <div class="buy"><h3>${esc(p.name)}</h3><p class="total">${money(p.price)}</p>${p.was > p.price ? `<p>You save ${money(p.was - p.price)}</p>` : ''}<button type="button" class="btn" data-act="add" data-id="${p.id}">Add set to bag</button><a href="#/product/${p.id}">View details</a></div></div></div></section>` };
+
+const views = {
+  home: () => `${hero()}<section class="wrap">${circles()}</section>
+    ${rail('The essentials', pick(['cleanser', 'bioshroom', 'greenjar', 'matcha', 'brightening', 'mousse', 'dryoil', 'frosted']), 'shop')}
+    <section class="wrap feature"><a href="#/creams"><img src="${IMG}collection-2.jpg" alt=""><span>Creams & masks</span></a><a href="#/serums"><img src="${IMG}collection-3.jpg" alt=""><span>Serums & oils</span></a></section>
+    ${showcase()}
+    <section class="story"><div class="wrap"><h2>Made using clean, non-toxic ingredients, designed for everyone.</h2><a class="btn" href="#/about">Our story</a></div></section>`,
+  shop: () => listing('Shop all', all, 'shop'),
+  wishlist: () => listing('Saved', wish.map(byId), ''),
+  product: id => { const p = byId(id); if (!p) return views.missing(); return `<div class="wrap pdp">${media(p, false, false)}<div><p><a href="#/shop">Shop</a> / <a href="#/${p.cat}">${CATS[p.cat]}</a></p><h1>${esc(p.name)}</h1><p>${price(p)}</p><p style="margin-top:14px">${esc(p.about)}</p><button type="button" class="btn" data-act="add" data-id="${p.id}">Add to bag · ${money(p.price)}</button><button type="button" class="line-btn" data-act="wish" data-id="${p.id}">${wish.includes(p.id) ? 'Saved ♥' : 'Save ♡'}</button>
+    <details open><summary>Details</summary><p>${esc(p.about)}</p></details><details><summary>Ingredients</summary><p>Ask us for the full ingredient list before ordering.</p></details><details><summary>Shipping & returns</summary><p>Free shipping on U.S. orders of $50 or more. Contact us about returns before ordering.</p></details></div></div>${rail('Pairs well with', all.filter(x => x !== p && x.cat !== p.cat && x.cat !== 'sets').slice(0, 6))}` },
+  about: () => `<section class="wrap feature" style="align-items:center"><img src="${IMG}collection-1.jpg" alt=""><div><h1>Our story</h1><p style="margin-top:16px">Made using clean, non-toxic ingredients, our products are designed for everyone.</p><p style="margin-top:12px">Our formulations adhere to strict purity standards and will never contain harsh or toxic ingredients.</p></div></section>`,
+  contact: () => `<section class="wrap"><h1>Contact us</h1>${STORE.email ? `<p>Email <a href="mailto:${STORE.email}">${STORE.email}</a> or write below. Your email app will open to send it.</p><br><form id="contact"><input class="field" name="name" placeholder="Your name" aria-label="Your name" required><textarea class="field" name="msg" rows="5" placeholder="Message" aria-label="Message" required></textarea><button class="btn">Send message</button></form>` : '<p style="margin-top:12px">Our contact details are coming soon.</p>'}</section>`,
+  shipping: () => `<section class="wrap"><h1>Shipping & returns</h1><p style="margin-top:12px">Shipping is free on U.S. orders of $50 or more. For other shipping costs and returns, please contact us before ordering.</p></section>`,
+  privacy: () => `<section class="wrap"><h1>Privacy</h1><p style="margin-top:12px">Your bag and saved items are kept in your browser. Order and contact details are only shared when you email them to us. Fonts are loaded from Google Fonts.</p></section>`,
+  missing: () => '<section class="wrap"><h1>Page not found</h1><br><a class="btn" href="#/">Back home</a></section>'
+};
+
+function render(keep) {
+  const [route = '', arg = ''] = location.hash.replace(/^#\/?/, '').split('/');
+  const q = $('#q').value.trim().toLowerCase();
+  const rails = [...document.querySelectorAll('.rail')].map(r => r.scrollLeft);
+  $('#view').innerHTML = q ? listing(`Results for “${esc(q)}”`, all.filter(p => `${p.name} ${CATS[p.cat]} ${p.about}`.toLowerCase().includes(q)), '')
+    : CATS[route] ? listing(CATS[route], all.filter(p => p.cat === route), route)
+    : (Object.hasOwn(views, route || 'home') ? views[route || 'home'] : views.missing)(arg);
+  $('#wc').textContent = wish.length;
+  $('#cc').textContent = Object.values(cart).reduce((a, b) => a + b, 0);
+  if (keep) document.querySelectorAll('.rail').forEach((r, i) => r.scrollLeft = rails[i] || 0); else scrollTo({ top: 0, behavior: 'instant' });
+}
+
+const subtotal = () => Object.entries(cart).reduce((s, [id, n]) => s + byId(id).price * n, 0);
+const orderText = () => Object.entries(cart).map(([id, n]) => `${n} x ${byId(id).name} @ ${money(byId(id).price)}`).join('\n') + `\nSubtotal: ${money(subtotal())}`;
+function drawCart() {
+  const items = Object.entries(cart), s = subtotal(), d = $('#drawer');
+  d.innerHTML = `<div class="head" style="margin:0"><h2>Your bag</h2><button type="button" class="line-btn" data-act="close">Close</button></div><p style="margin-top:14px">${s >= 50 ? 'You have free U.S. shipping.' : `You are ${money(50 - s)} away from free U.S. shipping.`}</p><div class="meter"><i style="width:${Math.min(100, s * 2)}%"></i></div>` + (items.length
+    ? items.map(([id, n]) => { const p = byId(id); return `<div class="line"><img src="${IMG}${p.photos[0]}" alt=""><div><b>${esc(p.name)}</b><br><span class="qty"><button type="button" data-act="less" data-id="${id}" aria-label="Remove one">−</button>${n}<button type="button" data-act="add" data-id="${id}" aria-label="Add one">+</button></span></div><b>${money(p.price * n)}</b></div>` }).join('')
+      + `<div class="head" style="margin:18px 0"><b>Subtotal</b><b>${money(s)}</b></div>`
+      + (STORE.email ? `<a class="btn" href="mailto:${STORE.email}?subject=${encodeURIComponent('New order')}&body=${encodeURIComponent(orderText() + '\n\nName:\nShipping address:\n')}">Order by email</a><p>We reply with shipping and payment details.</p>` : `<p>Online ordering opens soon.</p><button type="button" class="line-btn" data-act="copy">Copy my order</button>`)
+    : '<p>Your bag is empty.</p>');
+  if (!d.open) d.showModal();
+}
+function toast(msg) {
+  document.querySelector('.toast')?.remove();
+  const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+  ($('#drawer').open ? $('#drawer') : document.body).append(t); setTimeout(() => t.remove(), 2000);
+}
+
+function menu(show) { $('#mega').hidden = !show; document.querySelector('[data-act=menu]').setAttribute('aria-expanded', show) }
+$('#mega .wrap').innerHTML = [['shop', 'Shop all', 'product-05.jpg'], ...Object.entries(CATS).map(([r, t]) => [r, t, PHOTO[r]])].map(([r, t, f]) => `<a href="#/${r}"><img src="${IMG}${f}" alt="">${t}</a>`).join('');
+document.addEventListener('keydown', e => { if (e.key === 'Escape') menu(false) });
+document.addEventListener('click', e => {
+  const d = $('#drawer');
+  if (e.target === d) return d.close();
+  if (!e.target.closest('header')) menu(false);
+  if (e.target.closest('a[href^="#/"]')) { menu(false); $('#searchbar').hidden = true; $('#q').value = ''; if (d.open) d.close(); if (e.target.closest('a').getAttribute('href') === (location.hash || '#/')) render(); return }
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const { act, id } = b.dataset;
+  if (act === 'set') { chosen = id; const y = $('.pills').scrollLeft; $('#sets').outerHTML = showcase(); $('.pills').scrollLeft = y; $(`[data-act=set][data-id="${id}"]`).focus({ preventScroll: true }); return }
+  if (act === 'menu') return menu($('#mega').hidden);
+  if (act === 'search') { $('#searchbar').hidden = !$('#searchbar').hidden; menu(false); if (!$('#searchbar').hidden) $('#q').focus(); else if ($('#q').value) { $('#q').value = ''; render() } return }
+  if (act === 'slide') { slide = +id; $('#hero').outerHTML = hero(); return }
+  if (act === 'scroll') { const r = b.closest('section').querySelector('.rail'); return r.scrollBy({ left: +id * r.clientWidth * .8, behavior: 'smooth' }) }
+  if (act === 'close') return d.close();
+  if (act === 'cart') return drawCart();
+  if (act === 'copy') return navigator.clipboard?.writeText(orderText()).then(() => toast('Order copied'), () => toast('Could not copy'));
+  if (act === 'add') cart[id] = (cart[id] || 0) + 1;
+  if (act === 'less' && --cart[id] < 1) delete cart[id];
+  if (act === 'wish') wish = wish.includes(id) ? wish.filter(x => x !== id) : [...wish, id];
+  save(); render(true);
+  if (d.open) drawCart(); else toast(act === 'add' ? `${byId(id).name} added to bag` : wish.includes(id) ? 'Saved' : 'Removed');
+});
+document.addEventListener('change', e => { if (e.target.id === 'sort') { sort = e.target.value; render(true) } });
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'contact') return;
+  e.preventDefault();
+  const f = new FormData(e.target);
+  location.href = `mailto:${STORE.email}?subject=${encodeURIComponent('Message from ' + f.get('name'))}&body=${encodeURIComponent(f.get('msg'))}`;
+});
+$('#q').addEventListener('input', () => render(true));
+addEventListener('hashchange', () => render());
+
+$('#foot').innerHTML = `<div><h3>Shop</h3>${Object.entries(CATS).map(([r, t]) => `<a href="#/${r}">${t}</a>`).join('')}</div>
+  <div><h3>Help</h3><a href="#/contact">Contact us</a><a href="#/shipping">Shipping & returns</a><a href="#/privacy">Privacy</a></div>
+  <div><h3>Glowing</h3><a href="#/about">Our story</a>${STORE.phone ? `<a href="tel:${STORE.phone}">${STORE.phone}</a>` : ''}${Object.entries(STORE.social).map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}<p>© ${new Date().getFullYear()} ByGRV</p></div>`;
+render();
+</script>
+<script>
+/* ---------- motion ---------- */
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, view = document.getElementById('view');
+  const words = ['Clean, non-toxic ingredients', 'Designed for everyone', 'Free U.S. shipping $50+', 'Reveal the beauty of skin'];
+  const run = words.map(w => `<span>${w}</span><span aria-hidden="true">✦</span>`).join('');
+  function marquee() {
+    const first = view.querySelector('#hero + section');
+    if (first && !view.querySelector('.marquee')) first.insertAdjacentHTML('afterend', `<div class="marquee"><div>${run}${run}</div></div>`);
+  }
+  const seen = new IntersectionObserver(list => list.filter(e => e.isIntersecting).forEach((e, i) => {
+    e.target.style.transitionDelay = i * 90 + 'ms'; e.target.classList.add('in'); seen.unobserve(e.target);
+    setTimeout(() => { e.target.classList.remove('rv', 'in'); e.target.style.transitionDelay = '' }, 1100 + i * 90);
+  }), { threshold: .12 });
+  function reveal() {
+    if (still) return;
+    view.querySelectorAll('.head, .card, .circles a, .feature > *, .story .wrap, .pdp > div, section > h1, section > div > h1').forEach(el => { el.classList.add('rv'); seen.observe(el) });
+  }
+  const fade = () => { view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter') };
+  const arrive = () => { marquee(); fade(); reveal() };
+  addEventListener('hashchange', arrive);
+  document.getElementById('q').addEventListener('input', () => { marquee() });
+  document.addEventListener('click', e => { if (e.target.closest('[data-act]')) marquee() });
+
+  /* hero plays by itself; waits while you point at it or tab into it */
+  if (!still) setInterval(() => {
+    const h = document.getElementById('hero');
+    if (!h || document.hidden || h.matches(':hover, :focus-within') || h.getBoundingClientRect().bottom < 100) return;
+    slide = (slide + 1) % SLIDES.length; h.outerHTML = hero();
+  }, 5000);
+
+  addEventListener('scroll', () => {
+    const head = document.querySelector('header');
+    if (scrollY > 80) head.classList.add('small'); else if (scrollY < 10) head.classList.remove('small');
+  }, { passive: true });
+
+  /* photo flies to the bag (captured before the page redraws) */
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-act=add]'); if (!b) return;
+    const count = document.getElementById('cc');
+    setTimeout(() => { count.classList.remove('bump'); void count.offsetWidth; count.classList.add('bump') }, still ? 0 : 650);
+    const img = b.closest('.card, .pdp, .stage')?.querySelector('.media img, .tilecard img');
+    if (!img || still) return;
+    const from = img.getBoundingClientRect(), to = count.getBoundingClientRect(), f = img.cloneNode();
+    f.className = 'fly'; f.alt = ''; Object.assign(f.style, { left: from.left + 'px', top: from.top + 'px', width: from.width + 'px', height: from.height + 'px' });
+    document.body.append(f);
+    f.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${to.left - from.left - from.width / 2}px, ${to.top - from.top - from.height / 2}px) scale(.08)`, opacity: .3 }], { duration: 700, easing: 'cubic-bezier(.5,0,.3,1)' }).onfinish = () => f.remove();
+  }, true);
+  arrive();
+})();
+</script>
 </body>
-
 </html>
