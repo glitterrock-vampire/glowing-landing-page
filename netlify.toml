@@ -1,0 +1,8 @@
+[build]
+  publish = "glowing-master"
+
+# The site was previously reachable only under this path; keep those links working.
+[[redirects]]
+  from = "/glowing-master/*"
+  to = "/:splat"
+  status = 301
