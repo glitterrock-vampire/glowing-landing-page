@@ -1,0 +1,9 @@
+[build]
+  # The site's index.html lives in this folder, not at the repository root.
+  publish = "glowing-master"
+
+# Keep links to the old location working.
+[[redirects]]
+  from = "/glowing-master/*"
+  to = "/:splat"
+  status = 301
